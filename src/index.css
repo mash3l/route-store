@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer components {
+  body{
+    background-color: #F5F4EB;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-display {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+  }
+
+  /* Infinite marquee used in the Hero product shelf */
+  @keyframes shelf-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-shelf {
+    animation: shelf-scroll 32s linear infinite;
+  }
+  .animate-shelf:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-shelf, .animate-hero-rise {
+      animation: none !important;
+    }
+  }
+  /* 1. الكارت الأساسي */
+  .product-card {
+    @apply relative cursor-pointer block transition-all duration-300;
+  }
+
+  /* 2. حاوية الصورة */
+  .img-box {
+    @apply relative w-full aspect-[3/4] overflow-hidden bg-[#F5F4EB] rounded-sm flex items-center justify-center;
+  }
+
+  /* 3. الصورة */
+  .img-content {
+    @apply w-full h-full object-cover object-top transition-transform duration-700 ease-out;
+  }
+
+  /* هنا السحر: لما يحصل Hover على الكارت الأب، غير الصورة الابن */
+  .product-card:hover .img-content {
+    @apply scale-110;
+  }
+
+  /* 4. زرار الإضافة */
+  .add-btn {
+    @apply absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white text-black shadow-md flex items-center justify-center 
+           translate-y-4 opacity-0 transition-all duration-500 hover:bg-black hover:text-white hover:scale-110 cursor-pointer;
+  }
+
+  /* لما يحصل Hover على الكارت الأب، اظهر الزرار */
+  .product-card:hover .add-btn {
+    @apply translate-y-0 opacity-100;
+  }
+
+  /* 5. النصوص */
+  .product-info {
+    @apply mt-3 flex flex-col items-start space-y-1;
+  }
+
+  .cat-name {
+    @apply text-[10px] text-gray-500 uppercase tracking-widest font-medium;
+  }
+
+  .prod-title {
+    @apply text-sm text-gray-900 font-normal truncate w-full;
+  }
+
+  .prod-price {
+    @apply text-sm font-semibold text-gray-900;
+  }
+}
